@@ -1,0 +1,21 @@
+Haven 2027
+Copyright 2026 Dave Wengert
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Haven 2027 is derived from luci-theme-bootstrap, through the Lakeside theme
+that was itself written on the Bootstrap theme's templates and stylesheet.
+The copyright holders named in the headers of the files that carry over are:
+
+  Copyright 2008 Steven Barth <steven@midlink.org>
+  Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
+  Copyright 2012 David Menting <david@nut-bolt.nl>
+  Copyright 2012 Nut & Bolt
+  Copyright 2011 Twitter, Inc (Bootstrap)
+  Copyright 2022 Jo-Philipp Wich <jo@mein.io>
+  Copyright 2026 Dave Wengert
+
+History: this package began as a copy of luci-theme-lakeside, renamed and
+extended. Every copyright header in the source files is kept as it was.
+
+Artwork: treeline.svg and logo.svg were made for this theme.

@@ -1,0 +1,32 @@
+{#
+ Copyright 2008 Steven Barth <steven@midlink.org>
+ Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
+ Copyright 2026 Dave Wengert
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+				{% if (!blank_page): %}
+				</div>
+
+				<footer class="ls-foot">
+					<span>
+						{{ _('Powered by') }}
+						<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+							{{ version.luciname }} ({{ version.luciversion }})</a>
+						/
+						<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
+							{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})</a>
+						{% if (lua_active): %}
+							/ {{ _('Lua compatibility mode active') }}
+						{% endif %}
+					</span>
+					<span class="ls-credit">Haven 2027 theme by Dave Wengert &middot; <a href="https://lulhaven.com" target="_blank" rel="noreferrer">lulhaven.com</a></span>
+					<ul class="breadcrumb" id="modemenu" style="display:none"></ul>
+				</footer>
+			</div>
+		</div>
+		<div class="ls-scrim" onclick="document.body.classList.remove('ls-menu-open')"></div>
+		<script>L.require('menu-haven2027')</script>
+		{% endif %}
+	</body>
+</html>
