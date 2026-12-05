@@ -52,6 +52,12 @@ You can also choose the theme under System > System > Language and Style.
 
 All transitions and animations are at the end of `cascade.css`, in one section that reads its durations from custom properties on `:root` (`--h27-fast`, `--h27-base`, `--h27-medium`, `--h27-slow`). A `prefers-reduced-motion` block at the very end turns all of it off.
 
+## Wallpaper
+
+You can show your own picture instead of the treeline. Open System > Theme wallpaper, choose one picture for the light look and one for the dark look (if you choose only one, it is used for both), tick where it shows (the top bar, the sign-in page, the whole page background), set how strong it is, and press Save. "Use the built-in treeline" brings the original look back and keeps your pictures.
+
+Pictures must be PNG, JPEG or WebP, at most 1 MB each. They are stored in `/www/luci-static/haven2027/user/` and the settings in `/etc/config/haven2027`; both are kept when you upgrade the firmware. Removing the theme deletes the pictures and the settings. The strength has a top limit so that text stays easy to read over any picture.
+
 ## Credits
 
 Written by Dave Wengert (lulhaven.com). Derived from luci-theme-bootstrap. Copyright holders named in the source headers are listed in `NOTICE`.

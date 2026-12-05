@@ -1,0 +1,13 @@
+{
+	"admin/system/haven2027-wallpaper": {
+		"title": "Theme wallpaper",
+		"order": 95,
+		"action": {
+			"type": "view",
+			"path": "haven2027/wallpaper"
+		},
+		"depends": {
+			"acl": [ "luci-theme-haven2027" ]
+		}
+	}
+}

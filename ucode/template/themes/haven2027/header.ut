@@ -13,7 +13,64 @@
 {%
 	import { getuid, getspnam } from 'luci.core';
 
+	import { cursor as h27cursor } from 'uci';
+	import { stat as h27stat } from 'fs';
+
 	const boardinfo = ubus.call('system', 'board') ?? {};
+
+	/* Wallpaper (see view/haven2027/wallpaper.js). With enabled=0, or when no
+	   picture file exists, nothing is emitted and the page is exactly the
+	   treeline look. H27_CAP is the same number as STR_MAX in wallpaper.js:
+	   the highest strength at which body text keeps 7:1 contrast. */
+	const H27_CAP = 20, H27_MIN = 10;
+	const h27css = (() => {
+		const wp = h27cursor().get_all('haven2027', 'main');
+
+		if (type(wp) != 'object' || wp.enabled != '1')
+			return '';
+
+		const dir = '/www/luci-static/haven2027/user/';
+		const pic = (n) => {
+			if (type(n) != 'string' || !match(n, /^wallpaper-(light|dark)\.(png|jpg|webp)$/))
+				return null;
+			const s = h27stat(dir + n);
+			return s ? `url("${media}/user/${n}?v=${s.mtime}")` : null;
+		};
+		const light = pic(wp.light), dark = pic(wp.dark);
+
+		if (!light && !dark)
+			return '';
+
+		let where = wp.where;
+		if (type(where) == 'string')
+			where = [ where ];
+		if (type(where) != 'array')
+			where = [];
+
+		let str = int(wp.strength);
+		if (str != str)
+			str = H27_CAP;
+		else if (str < H27_MIN)
+			str = H27_MIN;
+		else if (str > H27_CAP)
+			str = H27_CAP;
+
+		const tile = wp.fit == 'tile';
+		let css = `:root{--h27-pic:${light ?? dark};--h27-str:${str / 100.0};--h27-size:${tile ? 'auto' : 'cover'};--h27-rep:${tile ? 'repeat' : 'no-repeat'};`;
+		const fill = 'var(--h27-pic) center/var(--h27-size) var(--h27-rep)';
+
+		if (index(where, 'bar') >= 0)
+			css += `--h27-bar-bg:${fill};--h27-bar-op:var(--h27-str);--h27-bar-mask:none;`;
+		if (index(where, 'signin') >= 0)
+			css += `--h27-login-bg:${fill};--h27-login-op:var(--h27-str);--h27-login-mask:none;--h27-login-top:0;--h27-login-h:auto;`;
+		if (index(where, 'page') >= 0)
+			css += `--h27-page-on:"";--h27-page-bg:${fill};--h27-page-op:var(--h27-str);--h27-page-iso:isolate;`;
+
+		const darkpic = dark ?? light;
+		css += `}:root[data-darkmode="true"]{--h27-pic:${darkpic}`;
+		css += '}';
+		return css;
+	})();
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
@@ -38,6 +95,9 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="darkreader-lock">
 		<link rel="stylesheet" href="{{ media }}/cascade.css">
+		{% if (h27css): %}
+		<style id="h27-wallpaper">{{ h27css }}</style>
+		{% endif %}
 		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="{{ media }}/mobile.css" />
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (dispatched?.css): %}

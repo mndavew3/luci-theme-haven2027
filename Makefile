@@ -18,7 +18,9 @@ PKG_LICENSE:=Apache-2.0
 define Package/luci-theme-haven2027/postrm
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] || {
-	rmdir /www/luci-static/haven2027 /usr/share/ucode/luci/template/themes/haven2027 2>/dev/null
+	rm -rf /www/luci-static/haven2027/user
+	rm -f /etc/config/haven2027
+	rmdir /www/luci-static/haven2027 /www/luci-static/resources/view/haven2027 /usr/share/ucode/luci/template/themes/haven2027 2>/dev/null
 	uci -q delete luci.themes.Haven2027
 	if [ "$$(uci -q get luci.main.mediaurlbase)" = /luci-static/haven2027 ]; then
 		t=/luci-static/bootstrap

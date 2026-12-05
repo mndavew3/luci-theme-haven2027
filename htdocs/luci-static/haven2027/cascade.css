@@ -2787,6 +2787,23 @@ body {
 		radial-gradient(800px 520px at 8% 108%, var(--ls-glow-b), transparent 60%),
 		var(--ls-bg);
 	background-attachment: fixed;
+	isolation: var(--h27-page-iso, auto);
+}
+
+/* The wallpaper layer for the whole page. header.ut sets the --h27-page-*
+   properties only when the owner chose it; otherwise content stays none and
+   this draws nothing. Strength is the opacity of the picture over the page colour. */
+body::before {
+	content: var(--h27-page-on, none);
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: -1;
+	background: var(--h27-page-bg, none);
+	opacity: var(--h27-page-op, 1);
+	pointer-events: none;
 }
 
 a {
@@ -3014,11 +3031,11 @@ svg.ls-mark {
 	right: 0;
 	bottom: 0;
 	left: 0;
-	background: var(--ls-art-ink);
-	opacity: var(--ls-art-opacity);
-	-webkit-mask: url(treeline.svg) left bottom / auto 100% repeat-x, linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .2) 8%, #000 26%, #000 86%, rgba(0, 0, 0, .35) 100%), linear-gradient(#000 76%, transparent 97%);
+	background: var(--h27-bar-bg, var(--ls-art-ink));
+	opacity: var(--h27-bar-op, var(--ls-art-opacity));
+	-webkit-mask: var(--h27-bar-mask, url(treeline.svg) left bottom / auto 100% repeat-x, linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .2) 8%, #000 26%, #000 86%, rgba(0, 0, 0, .35) 100%), linear-gradient(#000 76%, transparent 97%));
 	-webkit-mask-composite: source-in;
-	mask: url(treeline.svg) left bottom / auto 100% repeat-x, linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .2) 8%, #000 26%, #000 86%, rgba(0, 0, 0, .35) 100%), linear-gradient(#000 76%, transparent 97%);
+	mask: var(--h27-bar-mask, url(treeline.svg) left bottom / auto 100% repeat-x, linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .2) 8%, #000 26%, #000 86%, rgba(0, 0, 0, .35) 100%), linear-gradient(#000 76%, transparent 97%));
 	mask-composite: intersect;
 	pointer-events: none;
 }
@@ -3392,14 +3409,14 @@ textarea:focus,
 	position: absolute;
 	left: 0;
 	right: 0;
-	top: auto;
+	top: var(--h27-login-top, auto);
 	bottom: 0;
-	height: 175px;
-	background: var(--ls-art-ink);
-	opacity: var(--ls-art-opacity);
-	-webkit-mask: url(treeline.svg) center bottom / auto 100% repeat-x, linear-gradient(transparent, #000 45%), linear-gradient(#000 76%, transparent 97%);
+	height: var(--h27-login-h, 175px);
+	background: var(--h27-login-bg, var(--ls-art-ink));
+	opacity: var(--h27-login-op, var(--ls-art-opacity));
+	-webkit-mask: var(--h27-login-mask, url(treeline.svg) center bottom / auto 100% repeat-x, linear-gradient(transparent, #000 45%), linear-gradient(#000 76%, transparent 97%));
 	-webkit-mask-composite: source-in;
-	mask: url(treeline.svg) center bottom / auto 100% repeat-x, linear-gradient(transparent, #000 45%), linear-gradient(#000 76%, transparent 97%);
+	mask: var(--h27-login-mask, url(treeline.svg) center bottom / auto 100% repeat-x, linear-gradient(transparent, #000 45%), linear-gradient(#000 76%, transparent 97%));
 	mask-composite: intersect;
 	pointer-events: none;
 }

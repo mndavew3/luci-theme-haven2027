@@ -22,4 +22,17 @@ if [ $changed = 1 ]; then
 	uci commit luci
 fi
 
+# Wallpaper settings (view/haven2027/wallpaper.js): off until the owner turns them on
+mkdir -p /www/luci-static/haven2027/user
+if [ ! -f /etc/config/haven2027 ]; then
+	touch /etc/config/haven2027
+	uci set haven2027.main=wallpaper
+	uci set haven2027.main.enabled=0
+	uci add_list haven2027.main.where=bar
+	uci add_list haven2027.main.where=signin
+	uci set haven2027.main.strength=20
+	uci set haven2027.main.fit=cover
+	uci commit haven2027
+fi
+
 exit 0

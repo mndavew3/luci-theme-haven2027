@@ -1,0 +1,26 @@
+{
+	"luci-theme-haven2027": {
+		"description": "Grant access to the Haven 2027 theme wallpaper settings and pictures",
+		"read": {
+			"file": {
+				"/www/luci-static/haven2027/user": [ "list" ],
+				"/www/luci-static/haven2027/user/*": [ "list" ]
+			},
+			"ubus": {
+				"file": [ "list" ],
+				"luci": [ "getMountPoints" ]
+			},
+			"uci": [ "haven2027" ]
+		},
+		"write": {
+			"cgi-io": [ "upload" ],
+			"file": {
+				"/www/luci-static/haven2027/user/*": [ "write" ]
+			},
+			"ubus": {
+				"file": [ "remove" ]
+			},
+			"uci": [ "haven2027" ]
+		}
+	}
+}
