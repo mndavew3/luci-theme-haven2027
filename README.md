@@ -10,6 +10,8 @@ LuCI with ucode templates (`.ut` files), which is what current OpenWRT releases 
 
 ## Install from a package file
 
+Download the package file from the [Releases page](https://github.com/mndavew3/luci-theme-haven2027/releases/latest): the `.apk` file for OpenWRT 25.12, the `.ipk` file for 24.10 and 23.05.
+
 Copy the package file to the router, then on OpenWRT 25.12:
 
     apk add --allow-untrusted luci-theme-haven2027-*.apk
