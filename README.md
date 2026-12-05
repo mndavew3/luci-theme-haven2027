@@ -60,7 +60,7 @@ Pictures must be PNG, JPEG or WebP, at most 1 MB each. They are stored in `/www/
 
 ## Credits
 
-Written by Dave Wengert (lulhaven.com). Derived from luci-theme-bootstrap. Copyright holders named in the source headers are listed in `NOTICE`.
+Written by Dave Wengert (lulhaven.com). Claude Code was one of the tools used to develop this theme. Derived from luci-theme-bootstrap. Copyright holders named in the source headers are listed in `NOTICE`.
 
 ## Licence
 
